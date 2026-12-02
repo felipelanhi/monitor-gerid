@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Monitor Gerid | Configurações</title>
+<style>
+  body { max-width: 640px; margin: 32px auto; padding: 0 16px; font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: #1b2a3a; }
+  h1 { font-size: 20px; margin-bottom: 4px; }
+  .sub { color: #5a6b7d; margin-top: 0; }
+  label { display: block; margin-top: 18px; font-weight: 600; }
+  input[type=text] { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; border: 1px solid #c9d3df; border-radius: 6px; }
+  .ajuda { font-size: 12px; color: #5a6b7d; margin-top: 4px; }
+  .caminho { font-family: Consolas, monospace; background: #f2f5f9; padding: 2px 6px; border-radius: 4px; }
+  button { margin-top: 20px; padding: 9px 16px; border-radius: 6px; border: 1px solid #1351b4; background: #1351b4; color: #fff; font-weight: 600; cursor: pointer; }
+  button.perigo { background: #fff; color: #c0392b; border-color: #c0392b; }
+  #msg { margin-top: 12px; }
+  hr { margin: 28px 0; border: 0; border-top: 1px solid #e1e7ee; }
+</style>
+</head>
+<body>
+<h1>Monitor Gerid</h1>
+<p class="sub">Novidades dos requerimentos do INSS em planilha, com o PDF dos processos concluídos.</p>
+
+<label for="subpasta">Pasta onde salvar a planilha e os PDFs</label>
+<input type="text" id="subpasta" placeholder="Ex.: Processos INSS">
+<div class="ajuda">Os arquivos vão para <span class="caminho">Downloads\<span id="previa">Monitor Gerid</span></span>. O Chrome só permite que extensões salvem dentro da pasta de Downloads (pode haver subpastas, separadas por "/", como <span class="caminho">Escritório/INSS</span>). Para usar outro lugar, mude a pasta de downloads do Chrome em Configurações → Downloads → Local.</div>
+
+<label><input type="checkbox" id="baixarPdfs"> Baixar o PDF dos processos concluídos</label>
+<div class="ajuda">Ao gerar a planilha de novidades, a extensão abre cada requerimento que foi concluído, baixa o processo e salva como <span class="caminho">NOME DO SEGURADO - NB 000.000.000-0.pdf</span>. Se o número do benefício não for encontrado no PDF, o arquivo leva o número do protocolo. Na primeira planilha (retrato do acervo) nenhum PDF é baixado.</div>
+
+<button id="salvar">Salvar</button>
+<div id="msg"></div>
+
+<hr>
+<strong>Controle de novidades</strong>
+<div class="ajuda">A extensão guarda, só neste computador, a situação de cada protocolo da última planilha. Zerar o controle faz a próxima planilha tratar todos os requerimentos como novos.</div>
+<button id="zerar" class="perigo">Zerar controle</button>
+
+<script src="options.js"></script>
+</body>
+</html>

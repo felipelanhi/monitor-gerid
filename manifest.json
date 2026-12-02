@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Monitor Gerid – novidades em planilha",
+  "version": "1.1.0",
+  "description": "Gera uma planilha Excel com as novidades dos requerimentos do INSS (Gerid) e baixa o PDF dos processos concluídos.",
+  "permissions": ["storage", "downloads", "offscreen"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://atendimento.inss.gov.br/*"],
+      "js": ["parser.js", "xlsx.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://atendimento.inss.gov.br/tarefas/detalhar_tarefa/*"],
+      "js": ["hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://atendimento.inss.gov.br/tarefas/detalhar_tarefa/*"],
+      "js": ["nb.js", "detalhe.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "options.html",
+  "action": { "default_title": "Monitor Gerid – configurações" },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}
